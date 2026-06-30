@@ -4,7 +4,7 @@
 
 **Goal:** (1) pg_cron `enqueue_token_refresh` 채널 필터 = cafe24 only (2) syncAdUnits keyword upsert 실패 시 retryable=false.
 
-**Architecture:** 신규 migration 012 + 가상서버 adapters.js 한 줄 변경. SDD 안 함 — 직접 실행 (각 작업 5분).
+**Architecture:** 신규 migration 014 + 가상서버 adapters.js 한 줄 변경. SDD 안 함 — 직접 실행 (각 작업 5분).
 
 **Spec:** `docs/superpowers/specs/2026-06-30-plan7a-syncworker-hotfix-design.md`
 
@@ -17,10 +17,10 @@
 
 ---
 
-### Task 1: 신규 migration 012 작성 + 커밋
+### Task 1: 신규 migration 014 작성 + 커밋
 
 **Files:**
-- Create: `C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\012_token_refresh_cafe24_only.sql`
+- Create: `C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\014_token_refresh_cafe24_only.sql`
 
 **Interfaces:**
 - Produces: 새 migration이 운영 SQL Editor에서 실행되면 `enqueue_token_refresh` cron이 cafe24 only로 변경됨
@@ -36,7 +36,7 @@ Get-ChildItem -Name | Sort-Object | Select-Object -Last 3
 
 - [ ] **Step 2: 신규 migration 파일 작성**
 
-`C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\012_token_refresh_cafe24_only.sql` 신규 생성:
+`C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\014_token_refresh_cafe24_only.sql` 신규 생성:
 
 ```sql
 -- Plan 7a: smartstore는 client_credentials grant라 token_refresh 불필요
@@ -64,7 +64,7 @@ SELECT cron.schedule(
 
 ```powershell
 cd C:\Users\Jangkwon\Desktop\order-manager-saas
-git add supabase/migrations/012_token_refresh_cafe24_only.sql
+git add supabase/migrations/014_token_refresh_cafe24_only.sql
 git commit -m "fix(cron): enqueue_token_refresh를 cafe24 전용으로 좁힘 (smartstore는 refresh 불필요)"
 git push
 ```
@@ -131,16 +131,16 @@ git push
 
 ---
 
-### Task 3: migration 012 실행 + 가상서버 deploy (사용자)
+### Task 3: migration 014 실행 + 가상서버 deploy (사용자)
 
 **Files:** 외부 작업
 
 **Interfaces:**
 - Produces: 운영 환경에 이슈 1 + 이슈 2 fix 반영
 
-- [ ] **Step 1: Supabase SQL Editor에서 migration 012 실행**
+- [ ] **Step 1: Supabase SQL Editor에서 migration 014 실행**
 
-Supabase SQL Editor에서 `C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\012_token_refresh_cafe24_only.sql` 내용 그대로 붙여넣고 실행.
+Supabase SQL Editor에서 `C:\Users\Jangkwon\Desktop\order-manager-saas\supabase\migrations\014_token_refresh_cafe24_only.sql` 내용 그대로 붙여넣고 실행.
 
 기대: "Success. No rows returned" 2회 (unschedule + schedule).
 
@@ -235,9 +235,9 @@ ORDER BY created_at DESC LIMIT 3;
 
 ## Plan 7a 완료 기준
 
-- [ ] migration 012 신규 작성 + 커밋
+- [ ] migration 014 (014_token_refresh_cafe24_only.sql) 신규 작성 + 커밋
 - [ ] adapters.js syncAdUnits keyword upsert retryable=false + 커밋
-- [ ] Supabase SQL Editor에서 012 실행 + cron 정의 cafe24 only 확인
+- [ ] Supabase SQL Editor에서 014 실행 + cron 정의 cafe24 only 확인
 - [ ] 가상서버 scp + pm2 reload + 정상 로그
 - [ ] 5분 후 smartstore token_refresh 잡 0개 확인
 - [ ] manual ad_units 잡 결과 정상 또는 retry 없이 fail
