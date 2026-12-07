@@ -78,7 +78,7 @@ module.exports = async (req, res) => {
       const headers = {
         "Authorization": `Bearer ${access_token}`,
         "Content-Type": "application/json",
-        "X-Cafe24-Api-Version": "2025-12-01"
+        "X-Cafe24-Api-Version": "2026-09-01"
       };
       const allOrders = [];
       const pageSize = 100;
@@ -138,7 +138,7 @@ module.exports = async (req, res) => {
       const headers = {
         "Authorization": `Bearer ${access_token}`,
         "Content-Type": "application/json",
-        "X-Cafe24-Api-Version": "2025-12-01"
+        "X-Cafe24-Api-Version": "2026-09-01"
       };
       const allProducts = [];
       const pageSize = 100;
